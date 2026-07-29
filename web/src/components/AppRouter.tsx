@@ -25,17 +25,17 @@ export function AppRouter() {
         path="/"
         component={() => (
           <>
-            <ListToolbar />
-            <ChapterGroupList data={bookGroups} sortProgressToTop />
+            <ListToolbar showPlanPicker />
+            <ChapterGroupList data={planGroups()} />
           </>
         )}
       />
       <Route
-        path="/plan"
+        path="/books"
         component={() => (
           <>
-            <ListToolbar showPlanPicker />
-            <ChapterGroupList data={planGroups()} />
+            <ListToolbar />
+            <ChapterGroupList data={bookGroups} sortProgressToTop />
           </>
         )}
       />
