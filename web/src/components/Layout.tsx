@@ -22,13 +22,13 @@ export function Layout(props: RouteSectionProps) {
   const isSettingsRoute = () => props.location.pathname.endsWith('/settings')
 
   const title = () =>
-    props.location.pathname.endsWith('/plan')
-      ? 'Plan'
+    props.location.pathname.endsWith('/books')
+      ? 'Books'
       : props.location.pathname.endsWith('/history')
       ? 'History'
       : isSettingsRoute()
       ? 'Settings'
-      : 'Books'
+      : 'Plan'
 
   const dismissInstallPrompt = () => {
     localStorage.setItem('installPromptDismissed', '1')
@@ -55,10 +55,10 @@ export function Layout(props: RouteSectionProps) {
       </header>
       <main class={styles.main}>{props.children}</main>
       <footer class={styles.tabBar}>
-        <A href="/plan" activeClass={styles.activeTab}>
+        <A href="/" end activeClass={styles.activeTab}>
           <Icon name="list-outline" size="large" />
         </A>
-        <A href="/" end activeClass={styles.activeTab}>
+        <A href="/books" activeClass={styles.activeTab}>
           <Icon name="book-outline" size="large" />
         </A>
         <A href="/history" activeClass={styles.activeTab}>
